@@ -66,4 +66,4 @@ class Maze {
      * @param path Ordered sequence of points P = {S, c1, c2, ..., D} returned by solver. 
      */
     void printWithPath(const std::vector<Point>& path) const;
-}
+};
