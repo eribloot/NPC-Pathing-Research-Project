@@ -31,7 +31,7 @@ Maze Maze::loadFromFile(const std::string& filepath) {
 
     // error handling: Enforce strict N x N geometry
     if(static_cast<int>(row.size()) != m.n) {
-      throw std::runtime_error("Row " + std::to_string(y) + "length (" +
+      throw std::runtime_error("Row " + std::to_string(y) + " length (" +
                               std::to_string(row.size()) + ") does not match N=" +
                               std::to_string(m.n));
     }
@@ -39,7 +39,7 @@ Maze Maze::loadFromFile(const std::string& filepath) {
     for (int x = 0; x < m.n; x++) {
       char c = row[x];
 
-      if(c = '#') {
+      if(c == '#') {
         // Impassible wall
         m.grid[y][x] = 1;
       } else if (c == '.' || c == 'S' || c == 'D') {
@@ -64,7 +64,7 @@ Maze Maze::loadFromFile(const std::string& filepath) {
 
   // Error handling: make sure map has both start and end
   if(!hasStart || !hasDest) {
-    throw std::runtime_error("Maze file must contain bother 'S' and 'D'.");
+    throw std::runtime_error("Maze file must contain both 'S' and 'D'.");
   }
 
   return m;
