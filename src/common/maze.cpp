@@ -88,7 +88,7 @@ void Maze::printWithPath(const std::vector<Point>& path) const {
   // reconstruct ASCII map from bin grid
   std::vector<std::string> canvas(n, std::string(n, ' '));
   for(int y = 0; y < n; y++) {
-    for(int x = 0l x < n; x++) {
+    for(int x = 0; x < n; x++) {
       canvas[y][x] = (grid[y][x] == 1) ? '#' : '.';
     }
   }
