@@ -1,6 +1,8 @@
 #include <iostream>
+#include <iomanip>
 #include <vector>
 #include "common/maze.hpp"
+#include "bfs/bfs.hpp"
 
 int main() {
   std::vector<std::string> maps = {
@@ -11,13 +13,22 @@ int main() {
 
   for (const auto& path : maps) {
     try {
-        Maze m = Maze::loadFromFile(path);
-        std::cout << "\nLoaded: " << path << " (" << m.n << "x" << m.n << ")"
-                  << " | S=(" << m.start.x << "," << m.start.y << ")"
-                  << " | D=(" << m.dest.x << "," << m.dest.y << ")\n";
-          m.printRaw();
-      } catch (const std::exception& e) {
-        std::cerr << "Error in " << path << ": " << e.what() << '\n';
+      Maze m = Maze::loadFromFile(path);
+      SearchMetrics res = runBFS(m);
+
+      std::cout << "\n=== " << path << " (" << m.n << "x" << m.n << ") ===\n";
+      std::cout << res.algoName
+                << " | Found: " << (res.found ? "YES" : "NO")
+                << " | Steps: " << res.pathLength
+                << " | Inspected: " << res.cellsInspected
+                << " | Peak Queue: " << res.peakMemUnits
+                << " | Time: " << std::fixed << std::setprecision(4) << res.runtimeMs << " ms\n";
+      
+      if (res.found) {
+        m.printWithPath(res.path);
+      }
+    } catch (const std::exception& e) {
+      std::cerr << "Error in " << path << ": " << e.what() << "\n";
     }
   }
 

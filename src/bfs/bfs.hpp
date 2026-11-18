@@ -1,6 +1,6 @@
 #pragma once
-#include "common/maze.hpp"
-#include "common/metrics.hpp"
+#include "../common/maze.hpp"
+#include "../common/metrics.hpp"
 
 /**
  * Solves 2D maze using Breadth-First Search (BFS).
