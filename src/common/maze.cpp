@@ -69,3 +69,42 @@ Maze Maze::loadFromFile(const std::string& filepath) {
 
   return m;
 }
+
+bool Maze::inBounds(int x, int y) const {
+  return x >= 0 && x < n && y >= 0 && y < n;
+}
+
+bool Maze::isWalkable(int x, int y) const {
+  // runs through inBounds first so grid[y][x] never accesses out-of-range memory
+  return inBounds(x, y) && grid[y][x] == 0;
+}
+
+void Maze::printRaw() const {
+  // reuse printWithPath with an empty path to avoid duping logic
+  printWithPath({});
+}
+
+void Maze::printWithPath(const std::vector<Point>& path) const {
+  // reconstruct ASCII map from bin grid
+  std::vector<std::string> canvas(n, std::string(n, ' '));
+  for(int y = 0; y < n; y++) {
+    for(int x = 0l x < n; x++) {
+      canvas[y][x] = (grid[y][x] == 1) ? '#' : '.';
+    }
+  }
+
+  // Overlay breadcrumbs ('*') for every coordinate along returned sol path
+  for (const auto& p: path) {
+    if(inBounds(p.x, p.y)) {
+      canvas[p.y][p.x] = '*';
+    }
+  }
+
+  // Re-pin start and dest markers, so breadcrumbs don't overwrite them
+  canvas[start.y][start.x] = 'S';
+  canvas[dest.y][dest.x] = 'D';
+
+  for (const auto& line : canvas) {
+    std::cout << line << '\n';
+  }
+}
