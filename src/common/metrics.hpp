@@ -2,7 +2,7 @@
 #include <string>
 #include <vector>
 #include <cstddef>
-#include "maze.cpp"
+#include "maze.hpp"
 
 /**
  * Eval metrics returned by every pathfinding algo

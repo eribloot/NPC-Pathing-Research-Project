@@ -6,9 +6,9 @@
 
 int main() {
   std::vector<std::string> maps = {
-    "src/tests/test_inputs/pacman_small_simple.txt",
-    "src/tests/test_inputs/pacman_full_open.txt",
-    "src/tests/test_inputs/pacman_dead_ends.txt"
+    "tests/test_inputs/pacman_small_simple.txt",
+    "tests/test_inputs/pacman_full_open.txt",
+    "tests/test_inputs/pacman_dead_ends.txt"
   };
 
   for (const auto& path : maps) {

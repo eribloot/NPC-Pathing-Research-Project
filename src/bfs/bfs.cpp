@@ -65,6 +65,7 @@ SearchMetrics runBFS(const Maze& maze) {
   if(metrics.found) {
     Point step = maze.dest;
     while(step != maze.start) {
+      metrics.path.push_back(step);
       step = parent[step.y][step.x];
     }
     metrics.path.push_back(maze.start);
