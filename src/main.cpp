@@ -3,6 +3,7 @@
 #include <vector>
 #include "common/maze.hpp"
 #include "bfs/bfs.hpp"
+#include "genetic/genetic.hpp"
 
 int main() {
   std::vector<std::string> maps = {
