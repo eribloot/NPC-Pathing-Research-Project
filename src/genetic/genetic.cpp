@@ -10,12 +10,63 @@ enum Move  {
 };
 
 
-
 struct Individual
 {
     std::vector<int> genes;
     double fitness = 0.0;
 };
+
+double calculateFitness(
+    const Individual& individual,
+    const Maze& maze)
+{
+    Point current = maze.start;
+
+    int wallHits = 0;
+
+    for (int gene : individual.genes)
+    {
+        int nextX = current.x;
+        int nextY = current.y;
+
+        switch (gene)
+        {
+        case UP:
+            nextY--;
+            break;
+
+        case DOWN:
+            nextY++;
+            break;
+
+        case LEFT:
+            nextX--;
+            break;
+
+        case RIGHT:
+            nextX++;
+            break;
+        }
+
+        if (maze.isWalkable(nextX, nextY))
+        {
+            current.x = nextX;
+            current.y = nextY;
+        }
+        else
+        {
+            wallHits++;
+        }
+    }
+
+    int distance =
+        abs(current.x - maze.dest.x) +
+        abs(current.y - maze.dest.y);
+
+    return -(distance + wallHits * 5);
+}
+
+
 
 Individual createRandomIndividual(int chromosomeLength)
 {
