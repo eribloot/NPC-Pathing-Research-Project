@@ -145,6 +145,28 @@ Individual crossover(
     return child;
 }
 
+void mutate(
+    Individual& individual,
+    double mutationRate)
+{
+    std::random_device rd;
+    std::mt19937 gen(rd());
+
+    std::uniform_real_distribution<double>
+        chance(0.0, 1.0);
+
+    std::uniform_int_distribution<int>
+        moveDist(0, 3);
+
+    for (auto& gene : individual.genes)
+    {
+        if (chance(gen) < mutationRate)
+        {
+            gene = moveDist(gen);
+        }
+    }
+}
+
 void evaluatePopulation(
     std::vector<Individual>& population,
     const Maze& maze)
@@ -174,7 +196,8 @@ Individual parent2 =
 
 Individual child =
     crossover(parent1, parent2);
-
+    mutate(child, 0.05);
+    
     return metrics;
 }
 
