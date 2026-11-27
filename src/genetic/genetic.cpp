@@ -62,10 +62,15 @@ double calculateFitness(
     }
 
     int distance =
-        abs(current.x - maze.dest.x) +
-        abs(current.y - maze.dest.y);
+ abs(current.x - maze.dest.x) +
+ abs(current.y - maze.dest.y);
 
-    return -(distance + wallHits * 5);
+if(current == maze.dest)
+{
+    return 100000.0;
+}
+
+return -(distance + wallHits * 5);
 }
 
 
@@ -215,9 +220,9 @@ SearchMetrics runGenetic(const Maze& maze)
     SearchMetrics metrics;
     metrics.algoName = "Genetic (Inky)";
 
-    constexpr int POPULATION_SIZE = 100;
-    constexpr int CHROMOSOME_LENGTH = 100;
-    constexpr int GENERATIONS = 100;
+    constexpr int POPULATION_SIZE = 500;
+    constexpr int CHROMOSOME_LENGTH = 150;
+    constexpr int GENERATIONS = 500;
 
     auto population =
         createPopulation(
