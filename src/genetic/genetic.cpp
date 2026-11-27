@@ -6,8 +6,10 @@ enum Move  {
     UP = 0,
     DOWN = 1,
     LEFT = 2,
-    Right =3
+    RIGHT =3
 };
+
+
 
 struct Individual
 {
