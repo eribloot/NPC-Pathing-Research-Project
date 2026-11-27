@@ -15,6 +15,8 @@ struct Individual
     double fitness = 0.0;
 };
 
+Individual createRandomIndividual(int chromosomeLength);
+
 SearchMetrics runGenetic(const Maze& maze)
 {
     SearchMetrics metrics;
