@@ -213,7 +213,7 @@ SearchMetrics runGenetic(const Maze& maze)
     std::chrono::high_resolution_clock::now();
 
     SearchMetrics metrics;
-    metrics.algoName = "Genetic";
+    metrics.algoName = "Genetic (Inky)";
 
     constexpr int POPULATION_SIZE = 100;
     constexpr int CHROMOSOME_LENGTH = 100;
