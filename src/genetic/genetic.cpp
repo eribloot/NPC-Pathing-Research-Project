@@ -101,6 +101,22 @@ std::vector<Individual> createPopulation(
     return population;
 }
 
+Individual selectParent(
+    const std::vector<Individual>& population)
+{
+    Individual best = population[0];
+
+    for (const auto& individual : population)
+    {
+        if (individual.fitness > best.fitness)
+        {
+            best = individual;
+        }
+    }
+
+    return best;
+}
+
 void evaluatePopulation(
     std::vector<Individual>& population,
     const Maze& maze)
@@ -121,6 +137,9 @@ SearchMetrics runGenetic(const Maze& maze)
         createPopulation(10, 50);
 
     evaluatePopulation(population, maze);
+
+    Individual best =
+    selectParent(population);
 
     return metrics;
 }
