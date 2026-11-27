@@ -111,13 +111,23 @@ std::vector<Individual> createPopulation(
 Individual selectParent(
     const std::vector<Individual>& population)
 {
-    Individual best = population[0];
+    std::random_device rd;
+    std::mt19937 gen(rd());
 
-    for (const auto& individual : population)
+    std::uniform_int_distribution<int>
+        dist(0, population.size() - 1);
+
+    Individual best =
+        population[dist(gen)];
+
+    for(int i = 0; i < 4; i++)
     {
-        if (individual.fitness > best.fitness)
+        Individual challenger =
+            population[dist(gen)];
+
+        if(challenger.fitness > best.fitness)
         {
-            best = individual;
+            best = challenger;
         }
     }
 
