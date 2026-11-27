@@ -1,10 +1,18 @@
 #include "genetic.hpp"
 #include <vector>
 
+
+enum Move  {
+    UP = 0,
+    DOWN = 1,
+    LEFT = 2,
+    Right =3
+};
+
 struct Individual
 {
     std::vector<int> genes;
-    double fitness;
+    double fitness = 0.0;
 };
 
 SearchMetrics runGenetic(const Maze& maze)
