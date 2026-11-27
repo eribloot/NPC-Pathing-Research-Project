@@ -1,13 +1,23 @@
 CXX = g++
-CXXFLAGS = -std=c++17 -02 -Wall -Wextra -pthread
+
+CXXFLAGS = -std=c++17 -O2 -Wall -Wextra -pthread
+
 TARGET = pathfinder
-SRCS = src/main.cpp src/common/maze.cpp
-HEADERS = src/common/maze.hpp
+
+SRCS = src/main.cpp \
+       src/common/maze.cpp \
+       src/bfs/bfs.cpp \
+       src/genetic/genetic.cpp
+
+HEADERS = src/common/maze.hpp \
+          src/common/metrics.hpp \
+          src/bfs/bfs.hpp \
+          src/genetic/genetic.hpp
 
 all: $(TARGET)
 
-$(TARGET): $(SRCS) ${HEADERS}
+$(TARGET): $(SRCS) $(HEADERS)
 	$(CXX) $(CXXFLAGS) $(SRCS) -o $(TARGET)
 
-
-rm -f $(TARGET) ${TARGET}.exe *.o
+clean:
+	rm -f $(TARGET) $(TARGET).exe *.o
