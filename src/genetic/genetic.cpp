@@ -67,10 +67,10 @@ double calculateFitness(
 
 if(current == maze.dest)
 {
-    return 100000.0;
+    return 1000000.0;
 }
 
-return -(distance + wallHits * 5);
+return -(distance * 10 + wallHits * 5);
 }
 
 
@@ -230,9 +230,9 @@ SearchMetrics runGenetic(const Maze& maze)
     SearchMetrics metrics;
     metrics.algoName = "Genetic (Inky)";
 
-    constexpr int POPULATION_SIZE = 500;
-    constexpr int CHROMOSOME_LENGTH = 150;
-    constexpr int GENERATIONS = 500;
+    constexpr int POPULATION_SIZE = 1000;
+    constexpr int CHROMOSOME_LENGTH = 600;
+    constexpr int GENERATIONS = 1000;
 
     auto population =
         createPopulation(
@@ -248,7 +248,12 @@ SearchMetrics runGenetic(const Maze& maze)
 
         std::vector<Individual> newPopulation;
 
-        for (int i = 0;
+        Individual elite =
+            selectParent(population);
+
+        newPopulation.push_back(elite);
+
+        for (int i = 1;
              i < POPULATION_SIZE;
              i++)
         {
@@ -261,7 +266,7 @@ SearchMetrics runGenetic(const Maze& maze)
             Individual child =
                 crossover(parent1, parent2);
 
-            mutate(child, 0.05);
+            mutate(child, 0.02);
 
             newPopulation.push_back(child);
         }
