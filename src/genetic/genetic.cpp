@@ -117,6 +117,34 @@ Individual selectParent(
     return best;
 }
 
+Individual crossover(
+    const Individual& parent1,
+    const Individual& parent2)
+{
+    Individual child;
+
+    int midpoint =
+        parent1.genes.size() / 2;
+
+    for (int i = 0; i < midpoint; i++)
+    {
+        child.genes.push_back(
+            parent1.genes[i]
+        );
+    }
+
+    for (size_t i = midpoint;
+         i < parent2.genes.size();
+         i++)
+    {
+        child.genes.push_back(
+            parent2.genes[i]
+        );
+    }
+
+    return child;
+}
+
 void evaluatePopulation(
     std::vector<Individual>& population,
     const Maze& maze)
@@ -134,12 +162,18 @@ SearchMetrics runGenetic(const Maze& maze)
     metrics.algoName = "Genetic";
 
       auto population =
-        createPopulation(10, 50);
+    createPopulation(10, 50);
 
-    evaluatePopulation(population, maze);
+evaluatePopulation(population, maze);
 
-    Individual best =
+Individual parent1 =
     selectParent(population);
+
+Individual parent2 =
+    selectParent(population);
+
+Individual child =
+    crossover(parent1, parent2);
 
     return metrics;
 }
