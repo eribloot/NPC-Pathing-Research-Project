@@ -101,10 +101,27 @@ std::vector<Individual> createPopulation(
     return population;
 }
 
+void evaluatePopulation(
+    std::vector<Individual>& population,
+    const Maze& maze)
+{
+    for (auto& individual : population)
+    {
+        individual.fitness =
+            calculateFitness(individual, maze);
+    }
+}
+
 SearchMetrics runGenetic(const Maze& maze)
 {
     SearchMetrics metrics;
     metrics.algoName = "Genetic";
+
+      auto population =
+        createPopulation(10, 50);
+
+    evaluatePopulation(population, maze);
+
     return metrics;
 }
 
