@@ -145,9 +145,7 @@ Individual crossover(
     return child;
 }
 
-void mutate(
-    Individual& individual,
-    double mutationRate)
+void mutate(Individual& individual, double mutationRate)
 {
     std::random_device rd;
     std::mt19937 gen(rd());
@@ -165,6 +163,35 @@ void mutate(
             gene = moveDist(gen);
         }
     }
+}
+
+Point simulateIndividual(
+    const Individual& individual,
+    const Maze& maze)
+{
+    Point current = maze.start;
+
+    for (int gene : individual.genes)
+    {
+        int nextX = current.x;
+        int nextY = current.y;
+
+        switch (gene)
+        {
+        case UP:    nextY--; break;
+        case DOWN:  nextY++; break;
+        case LEFT:  nextX--; break;
+        case RIGHT: nextX++; break;
+        }
+
+        if (maze.isWalkable(nextX, nextY))
+        {
+            current.x = nextX;
+            current.y = nextY;
+        }
+    }
+
+    return current;
 }
 
 void evaluatePopulation(
@@ -222,25 +249,25 @@ SearchMetrics runGenetic(const Maze& maze)
         population = newPopulation;
     }
 
-        evaluatePopulation(population, maze);
-
-    Individual best =
-        selectParent(population);
-
 evaluatePopulation(population, maze);
 
-Individual parent1 =
+Individual best =
     selectParent(population);
 
-Individual parent2 =
-    selectParent(population);
+Point finalPosition =
+    simulateIndividual(best, maze);
 
-Individual child =
-    crossover(parent1, parent2);
-    mutate(child, 0.05);
-        
-    metrics.cellsInspected =
+metrics.found =
+    (finalPosition == maze.dest);
+
+metrics.cellsInspected =
     POPULATION_SIZE * GENERATIONS;
+
+metrics.peakMemUnits =
+    population.size();
+
+metrics.pathLength =
+    static_cast<int>(best.genes.size());
 
     return metrics;
 
