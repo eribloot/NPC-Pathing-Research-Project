@@ -51,10 +51,15 @@ double calculateFitness(
         }
 
         if (maze.isWalkable(nextX, nextY))
-        {
-            current.x = nextX;
-            current.y = nextY;
-        }
+{
+        current.x = nextX;
+        current.y = nextY;
+
+        if(current == maze.dest)
+    {
+        return 1000000.0;
+    }
+}
         else
         {
             wallHits++;
@@ -70,7 +75,7 @@ if(current == maze.dest)
     return 1000000.0;
 }
 
-return -(distance * 10 + wallHits * 5);
+return -(distance * 20 + wallHits * 3);
 }
 
 
@@ -202,10 +207,15 @@ Point simulateIndividual(
         }
 
         if (maze.isWalkable(nextX, nextY))
-        {
-            current.x = nextX;
-            current.y = nextY;
-        }
+    {
+        current.x = nextX;
+        current.y = nextY;
+
+        if(current == maze.dest)
+    {
+        return current;
+    }
+}
     }
 
     return current;
@@ -230,9 +240,9 @@ SearchMetrics runGenetic(const Maze& maze)
     SearchMetrics metrics;
     metrics.algoName = "Genetic (Inky)";
 
-    constexpr int POPULATION_SIZE = 500;
-    constexpr int CHROMOSOME_LENGTH = 250;
-    constexpr int GENERATIONS = 1000;
+    constexpr int POPULATION_SIZE = 1000;
+    constexpr int CHROMOSOME_LENGTH = 150;
+    constexpr int GENERATIONS = 2000;
 
     auto population =
         createPopulation(
@@ -273,13 +283,6 @@ SearchMetrics runGenetic(const Maze& maze)
 
         population = newPopulation;
 
-        auto endTime =
-    std::chrono::high_resolution_clock::now();
-
-metrics.runtimeMs =
-    std::chrono::duration<double, std::milli>(
-        endTime - startTime
-    ).count();
     }
 
 evaluatePopulation(population, maze);
@@ -302,7 +305,14 @@ metrics.peakMemUnits =
 metrics.pathLength =
     static_cast<int>(best.genes.size());
 
-    return metrics;
+    auto endTime =
+    std::chrono::high_resolution_clock::now();
 
+metrics.runtimeMs =
+    std::chrono::duration<double, std::milli>(
+        endTime - startTime
+    ).count();
+
+    return metrics;
 }
 
