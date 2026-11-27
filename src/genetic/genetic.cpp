@@ -1,6 +1,8 @@
 #include "genetic.hpp"
 #include <vector>
 #include <random>
+#include <chrono>
+
 
 enum Move  {
     UP = 0,
@@ -207,6 +209,9 @@ void evaluatePopulation(
 
 SearchMetrics runGenetic(const Maze& maze)
 {
+    auto startTime =
+    std::chrono::high_resolution_clock::now();
+
     SearchMetrics metrics;
     metrics.algoName = "Genetic";
 
@@ -247,6 +252,14 @@ SearchMetrics runGenetic(const Maze& maze)
         }
 
         population = newPopulation;
+
+        auto endTime =
+    std::chrono::high_resolution_clock::now();
+
+metrics.runtimeMs =
+    std::chrono::duration<double, std::milli>(
+        endTime - startTime
+    ).count();
     }
 
 evaluatePopulation(population, maze);
