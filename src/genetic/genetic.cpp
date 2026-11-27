@@ -183,8 +183,49 @@ SearchMetrics runGenetic(const Maze& maze)
     SearchMetrics metrics;
     metrics.algoName = "Genetic";
 
-      auto population =
-    createPopulation(10, 50);
+    constexpr int POPULATION_SIZE = 100;
+    constexpr int CHROMOSOME_LENGTH = 100;
+    constexpr int GENERATIONS = 100;
+
+    auto population =
+        createPopulation(
+            POPULATION_SIZE,
+            CHROMOSOME_LENGTH
+        );
+
+    for (int generation = 0;
+         generation < GENERATIONS;
+         generation++)
+    {
+        evaluatePopulation(population, maze);
+
+        std::vector<Individual> newPopulation;
+
+        for (int i = 0;
+             i < POPULATION_SIZE;
+             i++)
+        {
+            Individual parent1 =
+                selectParent(population);
+
+            Individual parent2 =
+                selectParent(population);
+
+            Individual child =
+                crossover(parent1, parent2);
+
+            mutate(child, 0.05);
+
+            newPopulation.push_back(child);
+        }
+
+        population = newPopulation;
+    }
+
+        evaluatePopulation(population, maze);
+
+    Individual best =
+        selectParent(population);
 
 evaluatePopulation(population, maze);
 
@@ -197,7 +238,11 @@ Individual parent2 =
 Individual child =
     crossover(parent1, parent2);
     mutate(child, 0.05);
-    
+        
+    metrics.cellsInspected =
+    POPULATION_SIZE * GENERATIONS;
+
     return metrics;
+
 }
 
