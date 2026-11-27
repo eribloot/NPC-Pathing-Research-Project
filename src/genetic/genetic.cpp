@@ -230,8 +230,8 @@ SearchMetrics runGenetic(const Maze& maze)
     SearchMetrics metrics;
     metrics.algoName = "Genetic (Inky)";
 
-    constexpr int POPULATION_SIZE = 1000;
-    constexpr int CHROMOSOME_LENGTH = 600;
+    constexpr int POPULATION_SIZE = 500;
+    constexpr int CHROMOSOME_LENGTH = 250;
     constexpr int GENERATIONS = 1000;
 
     auto population =
