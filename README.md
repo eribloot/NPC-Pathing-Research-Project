@@ -1,9 +1,10 @@
 # NPC-Pathing-Research-Project
 
-BFS (Blinky):
+[Eric Fenton] BFS (Blinky):
 
 
-Genetic (Inky):
+[Victor Viveros] Genetic (Inky):
+
 used CoPilot for implemetation
 
 Maze 1: seems to have been solved with every instance of code that i have been testing/implementing
@@ -17,4 +18,4 @@ My conclusion: BFS was made for grid search and genetic can solve it in some cas
 about 20 tests were done on each implememntation. 
 
 
-Brute:
+[Victor Viveros] Brute:
