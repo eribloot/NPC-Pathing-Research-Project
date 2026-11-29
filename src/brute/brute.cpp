@@ -13,6 +13,16 @@ void bruteHelper(
 {
     metrics.cellsInspected++;
 
+    metrics.peakMemUnits =
+    std::max(
+        metrics.peakMemUnits,
+        currentPath.size());
+
+    if(!bestPath.empty() && currentPath.size() >= bestPath.size())
+    {
+        return;
+    }
+
     if(current == maze.dest)
     {
         if(bestPath.empty() ||
@@ -58,8 +68,44 @@ void bruteHelper(
 
 SearchMetrics runBrute(const Maze& maze)
 {
+    auto startTime =
+        std::chrono::high_resolution_clock::now();
+
     SearchMetrics metrics;
     metrics.algoName = "Brute Force";
+
+    std::vector<std::vector<bool>> visited(
+        maze.n,
+        std::vector<bool>(maze.n, false));
+
+    std::vector<Point> currentPath;
+    std::vector<Point> bestPath;
+
+    visited[maze.start.y][maze.start.x] = true;
+    currentPath.push_back(maze.start);
+
+    bruteHelper(
+        maze,
+        maze.start,
+        visited,
+        currentPath,
+        bestPath,
+        metrics);
+
+    if(!bestPath.empty())
+    {
+        metrics.found = true;
+        metrics.path = bestPath;
+        metrics.pathLength =
+            static_cast<int>(bestPath.size()) - 1;
+    }
+
+    auto endTime =
+        std::chrono::high_resolution_clock::now();
+
+    metrics.runtimeMs =
+        std::chrono::duration<double, std::milli>(
+            endTime - startTime).count();
 
     return metrics;
 }
