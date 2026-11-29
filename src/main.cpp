@@ -8,6 +8,8 @@
 
 int main() {
   std::vector<std::string> maps = {
+    "tests/test_inputs/pacman_small_simple.txt",
+    "tests/test_inputs/pacman_full_open.txt",
     "tests/test_inputs/pacman_dead_ends.txt"
   };
 
