@@ -23,7 +23,7 @@ int main() {
       std::cout << "\n=== " << path << " (" << m.n << "x" << m.n << ") ===\n";
       std::cout << bfsRes.algoName
 << " | Found: " << (bfsRes.found ? "YES" : "NO")
-<< " | Steps: " << bfsRes.pathLength
+<< " | Path Length (Steps): " << bfsRes.pathLength
 << " | Inspected (Search effort): " << bfsRes.cellsInspected
 << " | Peak Queue: " << bfsRes.peakMemUnits
 << " | Time: " << std::fixed << std::setprecision(4)
@@ -31,7 +31,7 @@ int main() {
 
 std::cout << geneticRes.algoName
 << " | Found: " << (geneticRes.found ? "YES" : "NO")
-<< " | Steps: " << geneticRes.pathLength
+<< " | Path Length (Steps): " << geneticRes.pathLength
 << " | Inspected (Search effort): " << geneticRes.cellsInspected
 << " | Peak Memory: " << geneticRes.peakMemUnits
 << " | Time: " << std::fixed << std::setprecision(4)
@@ -39,7 +39,7 @@ std::cout << geneticRes.algoName
       
 std::cout << bruteRes.algoName
 << " | Found: " << (bruteRes.found ? "YES" : "NO")
-<< " | Steps: " << bruteRes.pathLength
+<< " | Path Length (Steps): " << bruteRes.pathLength
 << " | Inspected (Search effort): " << bruteRes.cellsInspected
 << " | Peak Memory: " << bruteRes.peakMemUnits
 << " | Time: " << std::fixed << std::setprecision(4)
