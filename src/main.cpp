@@ -8,9 +8,7 @@
 
 int main() {
   std::vector<std::string> maps = {
-    "tests/test_inputs/pacman_small_simple.txt",
-    "tests/test_inputs/pacman_full_open.txt",
-    "tests/test_inputs/pacman_dead_ends.txt"
+    "tests/test_inputs/pacman_small_simple.txt"
   };
 
   for (const auto& path : maps) {
@@ -37,9 +35,25 @@ std::cout << geneticRes.algoName
 << " | Time: " << std::fixed << std::setprecision(4)
 << geneticRes.runtimeMs << " ms\n";
       
-      if (bfsRes.found) {
-        m.printWithPath(bfsRes.path);
-      }
+std::cout << bruteRes.algoName
+<< " | Found: " << (bruteRes.found ? "YES" : "NO")
+<< " | Steps: " << bruteRes.pathLength
+<< " | Inspected: " << bruteRes.cellsInspected
+<< " | Peak Memory: " << bruteRes.peakMemUnits
+<< " | Time: " << std::fixed << std::setprecision(4)
+<< bruteRes.runtimeMs << " ms\n";
+
+      if (bfsRes.found)
+{
+    std::cout << "\nBFS Path:\n";
+    m.printWithPath(bfsRes.path);
+}
+
+if (bruteRes.found)
+{
+    std::cout << "\nBrute Force Path:\n";
+    m.printWithPath(bruteRes.path);
+}
     } catch (const std::exception& e) {
       std::cerr << "Error in " << path << ": " << e.what() << "\n";
     }

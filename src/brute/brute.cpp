@@ -72,7 +72,7 @@ SearchMetrics runBrute(const Maze& maze)
         std::chrono::high_resolution_clock::now();
 
     SearchMetrics metrics;
-    metrics.algoName = "Brute Force";
+    metrics.algoName = "Brute Force (Pinky)";
 
     std::vector<std::vector<bool>> visited(
         maze.n,
