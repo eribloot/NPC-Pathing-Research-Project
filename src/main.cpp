@@ -8,7 +8,7 @@
 
 int main() {
   std::vector<std::string> maps = {
-    "tests/test_inputs/pacman_small_simple.txt"
+    "tests/test_inputs/pacman_full_open.txt"
   };
 
   for (const auto& path : maps) {
