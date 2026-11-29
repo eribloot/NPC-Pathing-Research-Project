@@ -232,6 +232,45 @@ void evaluatePopulation(
     }
 }
 
+std::vector<Point> buildPath(
+    const Individual& individual,
+    const Maze& maze)
+{
+    std::vector<Point> path;
+
+    Point current = maze.start;
+    path.push_back(current);
+
+    for (int gene : individual.genes)
+    {
+        int nextX = current.x;
+        int nextY = current.y;
+
+        switch (gene)
+        {
+        case UP:    nextY--; break;
+        case DOWN:  nextY++; break;
+        case LEFT:  nextX--; break;
+        case RIGHT: nextX++; break;
+        }
+
+        if (maze.isWalkable(nextX, nextY))
+        {
+            current.x = nextX;
+            current.y = nextY;
+
+            path.push_back(current);
+
+            if (current == maze.dest)
+            {
+                break;
+            }
+        }
+    }
+
+    return path;
+}
+
 SearchMetrics runGenetic(const Maze& maze)
 {
     auto startTime =
@@ -260,6 +299,7 @@ SearchMetrics runGenetic(const Maze& maze)
 
         Individual elite =
             selectParent(population);
+            
 
         newPopulation.push_back(elite);
 
@@ -289,6 +329,9 @@ evaluatePopulation(population, maze);
 
 Individual best =
     selectParent(population);
+
+metrics.path =
+    buildPath(best, maze);
 
 Point finalPosition =
     simulateIndividual(best, maze);

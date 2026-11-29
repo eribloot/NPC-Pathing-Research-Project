@@ -56,6 +56,11 @@ if (bruteRes.found)
     std::cout << "\nBrute Force Path:\n";
     m.printWithPath(bruteRes.path);
 }
+
+std::cout << "\nGenetic Path:\n";
+
+m.printWithPath(geneticRes.path);
+
     } catch (const std::exception& e) {
       std::cerr << "Error in " << path << ": " << e.what() << "\n";
     }
