@@ -7,7 +7,8 @@ TARGET = pathfinder
 SRCS = src/main.cpp \
        src/common/maze.cpp \
        src/bfs/bfs.cpp \
-       src/genetic/genetic.cpp
+       src/genetic/genetic.cpp \
+       src/brute/brute.cpp \
 
 HEADERS = src/common/maze.hpp \
           src/common/metrics.hpp \

@@ -4,6 +4,7 @@
 #include "common/maze.hpp"
 #include "bfs/bfs.hpp"
 #include "genetic/genetic.hpp"
+#include "brute/brute.hpp"
 
 int main() {
   std::vector<std::string> maps = {
@@ -17,6 +18,7 @@ int main() {
       Maze m = Maze::loadFromFile(path);
       SearchMetrics bfsRes = runBFS(m);
       SearchMetrics geneticRes = runGenetic(m);
+      SearchMetrics bruteRes = runBrute(m);
 
       std::cout << "\n=== " << path << " (" << m.n << "x" << m.n << ") ===\n";
       std::cout << bfsRes.algoName
