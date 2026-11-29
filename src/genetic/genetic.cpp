@@ -346,7 +346,7 @@ metrics.peakMemUnits =
     population.size();
 
 metrics.pathLength =
-    static_cast<int>(best.genes.size());
+    static_cast<int>(metrics.path.size()) - 1;
 
     auto endTime =
     std::chrono::high_resolution_clock::now();

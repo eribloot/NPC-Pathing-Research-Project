@@ -24,7 +24,7 @@ int main() {
       std::cout << bfsRes.algoName
 << " | Found: " << (bfsRes.found ? "YES" : "NO")
 << " | Steps: " << bfsRes.pathLength
-<< " | Inspected: " << bfsRes.cellsInspected
+<< " | Inspected (Search effort): " << bfsRes.cellsInspected
 << " | Peak Queue: " << bfsRes.peakMemUnits
 << " | Time: " << std::fixed << std::setprecision(4)
 << bfsRes.runtimeMs << " ms\n";
@@ -32,7 +32,7 @@ int main() {
 std::cout << geneticRes.algoName
 << " | Found: " << (geneticRes.found ? "YES" : "NO")
 << " | Steps: " << geneticRes.pathLength
-<< " | Inspected: " << geneticRes.cellsInspected
+<< " | Inspected (Search effort): " << geneticRes.cellsInspected
 << " | Peak Memory: " << geneticRes.peakMemUnits
 << " | Time: " << std::fixed << std::setprecision(4)
 << geneticRes.runtimeMs << " ms\n";
@@ -40,7 +40,7 @@ std::cout << geneticRes.algoName
 std::cout << bruteRes.algoName
 << " | Found: " << (bruteRes.found ? "YES" : "NO")
 << " | Steps: " << bruteRes.pathLength
-<< " | Inspected: " << bruteRes.cellsInspected
+<< " | Inspected (Search effort): " << bruteRes.cellsInspected
 << " | Peak Memory: " << bruteRes.peakMemUnits
 << " | Time: " << std::fixed << std::setprecision(4)
 << bruteRes.runtimeMs << " ms\n";
