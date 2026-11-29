@@ -19,3 +19,12 @@ about 20 tests were done on each implememntation.
 
 
 [Victor Viveros] Brute:
+
+
+
+
+
+
+
+
+final checkpoint 1
