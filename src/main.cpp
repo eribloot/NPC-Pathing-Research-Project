@@ -25,7 +25,7 @@ int main() {
 << " | Found: " << (bfsRes.found ? "YES" : "NO")
 << " | Path Length (Steps): " << bfsRes.pathLength
 << " | Inspected (Search effort): " << bfsRes.cellsInspected
-<< " | Peak Queue: " << bfsRes.peakMemUnits
+<< " | Peak Memory: " << bfsRes.peakMemUnits
 << " | Time: " << std::fixed << std::setprecision(4)
 << bfsRes.runtimeMs << " ms\n";
 
