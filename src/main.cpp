@@ -30,6 +30,14 @@ int main() {
 << " | Time: " << std::fixed << std::setprecision(4)
 << bfsRes.runtimeMs << " ms\n";
 
+std::cout << bruteRes.algoName
+<< " | Found: " << (bruteRes.found ? "YES" : "NO")
+<< " | Steps (Most optimal path): " << bruteRes.pathLength
+<< " | Total Cells inspected : " << bruteRes.cellsInspected
+<< " | Most stack Frames: " << bruteRes.peakMemUnits
+<< " | Time: " << std::fixed << std::setprecision(4)
+<< bruteRes.runtimeMs << " ms\n";
+
 std::cout << geneticRes.algoName
 << " | Found: " << (geneticRes.found ? "YES" : "NO")
 << " | Steps (Most optimal path): " << geneticRes.pathLength
@@ -38,13 +46,7 @@ std::cout << geneticRes.algoName
 << " | Time: " << std::fixed << std::setprecision(4)
 << geneticRes.runtimeMs << " ms\n";
       
-std::cout << bruteRes.algoName
-<< " | Found: " << (bruteRes.found ? "YES" : "NO")
-<< " | Steps (Most optimal path): " << bruteRes.pathLength
-<< " | Total Cells inspected : " << bruteRes.cellsInspected
-<< " | Most stack Frames: " << bruteRes.peakMemUnits
-<< " | Time: " << std::fixed << std::setprecision(4)
-<< bruteRes.runtimeMs << " ms\n";
+
 
       if (bfsRes.found)
 {
