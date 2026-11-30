@@ -17,31 +17,32 @@ int main() {
     try {
       Maze m = Maze::loadFromFile(path);
       SearchMetrics bfsRes = runBFS(m);
-      SearchMetrics geneticRes = runGenetic(m);
       SearchMetrics bruteRes = runBrute(m);
+      SearchMetrics geneticRes = runGenetic(m);
+      
 
       std::cout << "\n=== " << path << " (" << m.n << "x" << m.n << ") ===\n";
       std::cout << bfsRes.algoName
 << " | Found: " << (bfsRes.found ? "YES" : "NO")
-<< " | Path Length (Steps): " << bfsRes.pathLength
-<< " | Inspected (Search effort): " << bfsRes.cellsInspected
-<< " | Peak Memory: " << bfsRes.peakMemUnits
+<< " | Steps (Most optimal path): " << bfsRes.pathLength
+<< " | Cells inspected: " << bfsRes.cellsInspected
+<< " | Most Queue States: " << bfsRes.peakMemUnits
 << " | Time: " << std::fixed << std::setprecision(4)
 << bfsRes.runtimeMs << " ms\n";
 
 std::cout << geneticRes.algoName
 << " | Found: " << (geneticRes.found ? "YES" : "NO")
-<< " | Path Length (Steps): " << geneticRes.pathLength
-<< " | Inspected (Search effort): " << geneticRes.cellsInspected
-<< " | Peak Memory: " << geneticRes.peakMemUnits
+<< " | Steps (Most optimal path): " << geneticRes.pathLength
+<< " | Total Genetic Evals.: " << geneticRes.cellsInspected
+<< " | Candidate Evals. Every Generation: " << geneticRes.peakMemUnits
 << " | Time: " << std::fixed << std::setprecision(4)
 << geneticRes.runtimeMs << " ms\n";
       
 std::cout << bruteRes.algoName
 << " | Found: " << (bruteRes.found ? "YES" : "NO")
-<< " | Path Length (Steps): " << bruteRes.pathLength
-<< " | Inspected (Search effort): " << bruteRes.cellsInspected
-<< " | Peak Memory: " << bruteRes.peakMemUnits
+<< " | Steps (Most optimal path): " << bruteRes.pathLength
+<< " | Total Cells inspected : " << bruteRes.cellsInspected
+<< " | Most stack Frames: " << bruteRes.peakMemUnits
 << " | Time: " << std::fixed << std::setprecision(4)
 << bruteRes.runtimeMs << " ms\n";
 
