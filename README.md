@@ -11,10 +11,10 @@ the output will be a maze with path found to be the most optimal by each algorit
 a solution is considered optimal depending on how fast it gets the result and the least amount of steps. due to the fact that we are trying to catch pacman at a specific point. 
 
 !!!!!TEAM MEMBERS!!!!!!!
-Victor Viveros
-Eric Fenton
-Koby Zhang 
-Brandon Krantz (?)
+Victor Viveros (Genetic and Brute)
+Eric Fenton (Main Frame and BFS )
+Koby Zhang (research and presentation setup)
+Brandon Krantz (?) 
 
 ### Algorithms
 
